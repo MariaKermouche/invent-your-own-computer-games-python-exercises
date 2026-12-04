@@ -1,8 +1,8 @@
 # Reversegam: a clone of Othello/Reversi
 import random
 import sys
-WIDTH = 8 # Board is 8 spaces wide.
-HEIGHT = 8 # Board is 8 spaces tall.
+WIDTH = 8
+HEIGHT = 8 
 def drawBoard(board):
    print(' 12345678')
    print(' +--------+')
@@ -31,8 +31,8 @@ def isValidMove(board, tile, xstart, ystart):
    tilesToFlip = []
    for xdirection, ydirection in [[0, 1], [1, 1], [1, 0], [1, -1],[0, -1], [-1, -1], [-1, 0], [-1, 1]]:
      x, y = xstart, ystart
-     x += xdirection # First step in the x direction
-     y += ydirection # First step in the y direction
+     x += xdirection
+     y += ydirection
      while isOnBoard(x, y) and board[x][y] == otherTile:
        x += xdirection
        y += ydirection
@@ -165,7 +165,7 @@ def playGame(playerTile, computerTile):
     computerValidMoves = getValidMoves(board, computerTile)
     if playerValidMoves == [] and computerValidMoves == []:
       return board
-    elif turn == 'player': # Player's turn
+    elif turn == 'player':
         if playerValidMoves != []:
             if showHints:
                 validMovesBoard = getBoardWithValidMoves(board,playerTile)
